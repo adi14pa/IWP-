@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interactive jQuery To-Do List</title>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #121212;
+            color: white;
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        #todo-container {
+            width: 400px;
+            margin: auto;
+        }
+
+        input {
+            padding: 10px;
+            width: 70%;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px;
+            border: none;
+            background: #4CAF50;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        li {
+            background: #1e1e1e;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        .delete-btn {
+            background: red;
+            padding: 5px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="todo-container">
+        <h2>jQuery To-Do List</h2>
+
+        <input type="text" id="taskInput" placeholder="Enter a task">
+        <button id="addTask">Add</button>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+
+            // Add Task
+            $("#addTask").click(function () {
+
+                let taskText = $("#taskInput").val();
+
+                if (taskText !== "") {
+
+                    let newTask = `
+                        <li>
+                            <span class="task-text">${taskText}</span>
+                            <span class="delete-btn">X</span>
+                        </li>
+                    `;
+
+                    $("#taskList").append(newTask).hide().fadeIn(500);
+
+                    $("#taskInput").val("");
+                }
+            });
+
+            // Mark task as completed (Event Delegation)
+            $("#taskList").on("click", ".task-text", function () {
+                $(this).toggleClass("completed");
+            });
+
+            // Delete task with slide effect
+            $("#taskList").on("click", ".delete-btn", function () {
+                $(this).parent().slideUp(500, function () {
+                    $(this).remove();
+                });
+            });
+
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sticky Navbar - jQuery</title>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Navigation Bar */
+        #navbar {
+            width: 100%;
+            padding: 20px;
+            background: transparent;
+            color: white;
+            position: absolute;
+            top: 0;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        #navbar a {
+            margin: 0 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Sticky Class */
+        .sticky {
+            position: fixed !important;
+            top: 0;
+            background: #111;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            padding: 15px;
+        }
+
+        /* Sections */
+        section {
+            height: 100vh;
+            padding-top: 100px;
+            text-align: center;
+            font-size: 30px;
+        }
+
+        #home { background: #3498db; }
+        #about { background: #2ecc71; }
+        #services { background: #e67e22; }
+        #contact { background: #9b59b6; }
+
+        /* Back to Top Button */
+        #topBtn {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 15px;
+            background: black;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="navbar">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <section id="home">Home Section</section>
+    <section id="about">About Section</section>
+    <section id="services">Services Section</section>
+    <section id="contact">Contact Section</section>
+
+    <button id="topBtn">Top</button>
+
+<script>
+$(document).ready(function () {
+
+    let navbarOffset = $("#navbar").offset().top;
+
+    // Sticky Effect on Scroll
+    $(window).scroll(function () {
+
+        if ($(window).scrollTop() > navbarOffset) {
+            $("#navbar").addClass("sticky").hide().slideDown(300);
+        } else {
+            $("#navbar").removeClass("sticky");
+        }
+
+        // Show Back to Top Button
+        if ($(window).scrollTop() > 300) {
+            $("#topBtn").fadeIn();
+        } else {
+            $("#topBtn").fadeOut();
+        }
+    });
+
+    // Smooth Scrolling Effect
+    $("#navbar a").click(function (e) {
+        e.preventDefault();
+
+        let target = $(this).attr("href");
+
+        $("html, body").animate({
+            scrollTop: $(target).offset().top - 50
+        }, 600);
+    });
+
+    // Back to Top Button Click
+    $("#topBtn").click(function () {
+        $("html, body").animate({
+            scrollTop: 0
+        }, 600);
+    });
+
+});
+</script>
+
+</body>
+</html>
